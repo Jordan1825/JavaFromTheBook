@@ -1,12 +1,12 @@
 public class Exercise11_02Student {
     public static void main(String[] args) {
         // Each line: DECLARED type on the left, ACTUAL type after "new"
-        Person person = new Person("Ava", "1 Elm St", "317-555-5050", "ava@mail.com");
-        Person student = new Student("Ben", "2 Oak St", "317-555-1012", "ben@mail.com", Student.SOPHOMORE); //Using a constant through the class name
+        Person person = new Person("Ross", "1 Elm St", "317-555-5050", "ava@mail.com");
+        Person student = new Student("Evan", "2 Oak St", "317-555-1012", "ben@mail.com", Student.SOPHOMORE); //Using a constant through the class name
         Person employee = new Employee("Cal", "3 Pine St", "317-555-1013", "cal@mail.com", "B-101", 50000, new MyDate(2020, 3, 15));
-        Person faculty  = new Faculty("Dee", "4 Ash St", "317-555-1014", "dee@mail.com", "C-202", 72000, new MyDate(2018, 8, 20), "MWF 10-12", "Professor");
+        Person faculty  = new Faculty("Tyler", "4 Ash St", "317-555-1014", "dee@mail.com", "C-202", 72000, new MyDate(2018, 8, 20), "MWF 10-12", "Professor");
         Person staff = new Staff("Eli", "5 Birch St", "317-555-1015", "eli@mail.com", "A-005", 41000, new MyDate(2022, 1, 10), "Advisor");
-
+        Person student2 = new Student ("Sam", "6 Pike St", "137-555-1016", "sam@email.com", Student.SENIOR );
 
         //println calls each object's toString() automatically.
         // DYMANIC BINDING from the book: the ACTUAL type decides which toString() runs.
@@ -15,7 +15,8 @@ public class Exercise11_02Student {
         System.out.println(employee);
         System.out.println(faculty);
         System.out.println(staff);
-
+        System.out.println(student2);
+        //System.out.println(((Student) student2).getStatus());
 
     }
 }
@@ -60,7 +61,7 @@ class Student extends Person {
 
     @Override
     public String toString(){
-        return "Student: " + name;     // name is inherited (Protected)
+        return "Student: " + name + " (" + status +")";    // name is inherited (Protected)
     }
 }
 // ====== SUBCLASS of Person, and SUPERCLASS of Faculty and Staff ======
@@ -131,7 +132,6 @@ class MyDate {
         return month + "/" + day + "/" + year;
     }
 }
-
 
 
 
